@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Usuários</h1>
+<a class="btn" href="{% url 'refeitorio:usuario_create' %}">+ Novo usuário</a>
+<table>
+    <tr><th>Usuário</th><th>Nome</th><th>E-mail</th><th>Ativo</th><th>Ações</th></tr>
+    {% for u in user_list %}
+    <tr>
+        <td>{{ u.username }}</td>
+        <td>{{ u.get_full_name }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.is_active|yesno:"Sim,Não" }}</td>
+        <td>
+            <a href="{% url 'refeitorio:usuario_update' u.pk %}">Editar</a> |
+            <a href="{% url 'refeitorio:usuario_delete' u.pk %}">Excluir</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,8 +1,12 @@
 {% extends 'base.html' %}
 {% block content %}
 <h1>Sistema Refeitório</h1>
+<p>Bem-vindo, {{ user.get_full_name|default:user.username }}!</p>
 <p>
     <a class="btn" href="{% url 'refeitorio:aluno_list' %}">Alunos</a>
     <a class="btn" href="{% url 'refeitorio:turma_list' %}">Turmas</a>
+    <a class="btn" href="{% url 'refeitorio:refeicao_list' %}">Refeições</a>
+    <a class="btn" href="{% url 'refeitorio:relatorio' %}">Relatórios</a>
+    <a class="btn" href="{% url 'refeitorio:usuario_list' %}">Usuários</a>
 </p>
 {% endblock %}

@@ -1,11 +1,10 @@
 from django.urls import path
-from django.views.generic import TemplateView
 from . import views
 
 app_name = 'refeitorio'
 
 urlpatterns = [
-    path('', TemplateView.as_view(template_name='refeitorio/home.html'), name='home'),
+    path('', views.HomeView.as_view(), name='home'),
 
     # Turmas
     path('turmas/', views.TurmaListView.as_view(), name='turma_list'),
@@ -28,4 +27,10 @@ urlpatterns = [
 
     # Relatório
     path('relatorio/', views.RelatorioView.as_view(), name='relatorio'),
+
+    # Usuários
+    path('usuarios/', views.UsuarioListView.as_view(), name='usuario_list'),
+    path('usuarios/novo/', views.UsuarioCreateView.as_view(), name='usuario_create'),
+    path('usuarios/<int:pk>/editar/', views.UsuarioUpdateView.as_view(), name='usuario_update'),
+    path('usuarios/<int:pk>/excluir/', views.UsuarioDeleteView.as_view(), name='usuario_delete'),
 ]

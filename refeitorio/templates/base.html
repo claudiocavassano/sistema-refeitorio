@@ -8,23 +8,28 @@
     <link rel="stylesheet" href="{% static 'refeitorio/css/style.css' %}">
 </head>
 <body>
-    <nav class="topbar">
-        <div class="nav-inner">
-        <a class="brand" href="{% url 'refeitorio:home' %}"><span class="brand-mark"></span>Refeitório
-            <img class="logo-if" src="{% static 'refeitorio/images/IF.png' %}" alt="Logo do IF">
-        </a>
-        <div class="nav">
-            <div class="nav-links">
-                <a href="{% url 'refeitorio:home' %}">Início</a>
-                <a href="{% url 'refeitorio:aluno_list' %}">Alunos</a>
-                <a href="{% url 'refeitorio:turma_list' %}">Turmas</a>
-                <a href="{% url 'refeitorio:refeicao_list' %}">Refeições</a>
-                <a href="{% url 'refeitorio:relatorio' %}">Relatórios</a>
-            </div>
-        </div>
-        </div>
-    </nav>
+<nav>
+    {% if user.is_authenticated %}
+        <a href="{% url 'refeitorio:home' %}">Início</a>
+        <a href="{% url 'refeitorio:aluno_list' %}">Alunos</a>
+        <a href="{% url 'refeitorio:turma_list' %}">Turmas</a>
+        <a href="{% url 'refeitorio:refeicao_list' %}">Refeições</a>
+        <a href="{% url 'refeitorio:relatorio' %}">Relatórios</a>
+        <a href="{% url 'refeitorio:usuario_list' %}">Usuários</a>
+        <form method="post" action="{% url 'logout' %}" style="display:inline; float:right;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-gray">Sair ({{ user.username }})</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}">Login</a>
+    {% endif %}
+</nav>
     <main>
+        {% if messages %}
+    {% for m in messages %}
+        <p style="padding:8px; background:#fde8e8; border-radius:4px;">{{ m }}</p>
+    {% endfor %}
+{% endif %}
         {% block content %}{% endblock %}
     </main>
 </body>
